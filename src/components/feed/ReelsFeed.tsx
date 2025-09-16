@@ -3,9 +3,7 @@ import VideoFeed from './VideoFeed';
 import FolderNavigation from './FolderNavigation';
 import { 
   Folder as FolderIcon, 
-  X, 
-  Maximize2,
-  Minimize2
+  X
 } from 'lucide-react';
 
 interface ReelsFeedProps {

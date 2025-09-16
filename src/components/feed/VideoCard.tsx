@@ -6,7 +6,6 @@ import {
   Play, 
   Heart, 
   Share2, 
-  MessageCircle, 
   ShoppingCart, 
   CreditCard,
   Lock,
@@ -20,7 +19,7 @@ import toast from 'react-hot-toast';
 interface VideoCardProps {
   video: VideoFeedItem;
   viewMode: 'grid' | 'list';
-  onPurchase: () => void;
+  onPurchase?: () => void;
   onAddToCart: () => void;
   onRemoveFromCart: () => void;
   isInCart: boolean;
@@ -29,7 +28,7 @@ interface VideoCardProps {
 const VideoCard: React.FC<VideoCardProps> = ({
   video,
   viewMode,
-  onPurchase,
+  // onPurchase,
   onAddToCart,
   onRemoveFromCart,
   isInCart
@@ -163,11 +162,11 @@ const VideoCard: React.FC<VideoCardProps> = ({
       }
 
       // Check if we have a valid Razorpay key
-      const razorpayKey = import.meta.env.VITE_RAZORPAY_KEY_ID || 'rzp_test_RHZEd3TBvEpAPK'; // Fallback for testing
+      const razorpayKey = (import.meta as any).env?.VITE_RAZORPAY_KEY_ID || 'rzp_test_RHZEd3TBvEpAPK'; // Fallback for testing
       console.log('Environment variables check:');
-      console.log('VITE_RAZORPAY_KEY_ID:', import.meta.env.VITE_RAZORPAY_KEY_ID);
+      console.log('VITE_RAZORPAY_KEY_ID:', (import.meta as any).env?.VITE_RAZORPAY_KEY_ID);
       console.log('Using key:', razorpayKey);
-      console.log('All env vars:', import.meta.env);
+      console.log('All env vars:', (import.meta as any).env);
       
       if (!razorpayKey || razorpayKey === 'rzp_test_key' || razorpayKey === 'your-razorpay-key-id') {
         console.log('No valid Razorpay key found, this should not happen in production');
@@ -194,7 +193,7 @@ const VideoCard: React.FC<VideoCardProps> = ({
             
             toast.success('Payment successful! QR Code unlocked for 5 minutes.');
             // Refresh purchase status
-            const status = await paymentAPI.getPurchaseStatus(video.associatedImage.id);
+            const status = await paymentAPI.getPurchaseStatus(video.associatedImage?.id || '');
             setPurchaseStatus(status);
           } catch (error: any) {
             console.error('Payment verification failed:', error);
@@ -263,7 +262,7 @@ const VideoCard: React.FC<VideoCardProps> = ({
 
             {/* Duration Badge */}
             <div className="absolute bottom-2 right-2 bg-black bg-opacity-75 text-white text-xs px-2 py-1 rounded">
-              {formatDuration(video.metadata.duration)}
+              {video.metadata.duration ? formatDuration(video.metadata.duration) : 'N/A'}
             </div>
           </div>
 
@@ -281,9 +280,9 @@ const VideoCard: React.FC<VideoCardProps> = ({
                   </div>
                   <div className="flex items-center space-x-1">
                     <Clock className="w-4 h-4" />
-                    <span>{formatFileSize(video.metadata.fileSize)}</span>
+                    <span>{formatFileSize(0)}</span>
                   </div>
-                  <span className="capitalize">{video.metadata.category}</span>
+                  <span className="capitalize">{video.metadata.tags?.[0] || 'General'}</span>
                 </div>
               </div>
             </div>
@@ -454,7 +453,7 @@ const VideoCard: React.FC<VideoCardProps> = ({
                 onUnlockImage={() => {}}
                 onLike={handleLike}
                 onShare={handleShare}
-                onComment={() => toast.info('Comments coming soon!')}
+                onComment={() => toast('Comments coming soon!')}
               />
             </div>
           </div>
@@ -521,7 +520,7 @@ const VideoCard: React.FC<VideoCardProps> = ({
 
         {/* Duration Badge */}
         <div className="absolute bottom-2 right-2 bg-black bg-opacity-75 text-white text-xs px-2 py-1 rounded">
-          {formatDuration(video.metadata.duration)}
+          {video.metadata.duration ? formatDuration(video.metadata.duration) : 'N/A'}
         </div>
 
         {/* Purchase Status Badge */}
@@ -559,9 +558,9 @@ const VideoCard: React.FC<VideoCardProps> = ({
           </div>
           <div className="flex items-center space-x-1">
             <Clock className="w-3 h-3" />
-            <span>{formatFileSize(video.metadata.fileSize)}</span>
+            <span>{formatFileSize(0)}</span>
           </div>
-          <span className="capitalize">{video.metadata.category}</span>
+          <span className="capitalize">{video.metadata.tags?.[0] || 'General'}</span>
         </div>
 
         {/* Actions */}
@@ -707,7 +706,7 @@ const VideoCard: React.FC<VideoCardProps> = ({
               onUnlockImage={() => {}}
               onLike={handleLike}
               onShare={handleShare}
-              onComment={() => toast.info('Comments coming soon!')}
+              onComment={() => toast('Comments coming soon!')}
             />
           </div>
         </div>

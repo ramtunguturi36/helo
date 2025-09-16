@@ -6,13 +6,10 @@ import FileViewer from './FileViewer';
 import FileUpload from './FileUpload';
 import { 
   Folder as FolderIcon, 
-  Upload, 
   Search, 
-  Filter,
   Grid,
   List,
-  Plus,
-  X
+  Plus
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 

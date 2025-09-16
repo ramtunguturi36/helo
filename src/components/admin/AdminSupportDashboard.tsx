@@ -2,21 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { 
   AlertTriangle, 
   MessageSquare, 
-  Clock, 
-  CheckCircle, 
-  XCircle,
   Eye,
-  Filter,
   Search,
   RefreshCw,
   User,
-  Calendar,
   TrendingUp,
-  Users,
-  MessageCircle,
-  Settings,
   Send,
-  Archive,
   Edit,
   MoreVertical
 } from 'lucide-react';
@@ -225,38 +216,38 @@ const AdminSupportDashboard: React.FC<AdminSupportDashboardProps> = () => {
     }
   };
 
-  const updateIssueStatus = async (issueId: string, newStatus: string) => {
-    try {
-      await issuesAPI.updateIssueStatus(issueId, { status: newStatus });
-      toast.success('Issue status updated successfully');
-      loadData();
-    } catch (error) {
-      console.error('Error updating issue status:', error);
-      toast.error('Failed to update issue status');
-    }
-  };
+  // const updateIssueStatus = async (issueId: string, newStatus: string) => {
+  //   try {
+  //     await issuesAPI.updateIssueStatus(issueId, { status: newStatus });
+  //     toast.success('Issue status updated successfully');
+  //     loadData();
+  //   } catch (error) {
+  //     console.error('Error updating issue status:', error);
+  //     toast.error('Failed to update issue status');
+  //   }
+  // };
 
-  const updateMessageStatus = async (messageId: string, newStatus: string) => {
-    try {
-      await contactAPI.updateMessageStatus(messageId, { status: newStatus });
-      toast.success('Message status updated successfully');
-      loadData();
-    } catch (error) {
-      console.error('Error updating message status:', error);
-      toast.error('Failed to update message status');
-    }
-  };
+  // const updateMessageStatus = async (messageId: string, newStatus: string) => {
+  //   try {
+  //     await contactAPI.updateMessageStatus(messageId, { status: newStatus });
+  //     toast.success('Message status updated successfully');
+  //     loadData();
+  //   } catch (error) {
+  //     console.error('Error updating message status:', error);
+  //     toast.error('Failed to update message status');
+  //   }
+  // };
 
-  const respondToMessage = async (messageId: string, response: string) => {
-    try {
-      await contactAPI.respondToMessage(messageId, { response });
-      toast.success('Response sent successfully');
-      loadData();
-    } catch (error) {
-      console.error('Error sending response:', error);
-      toast.error('Failed to send response');
-    }
-  };
+  // const respondToMessage = async (messageId: string, response: string) => {
+  //   try {
+  //     await contactAPI.respondToMessage(messageId, { response });
+  //     toast.success('Response sent successfully');
+  //     loadData();
+  //   } catch (error) {
+  //     console.error('Error sending response:', error);
+  //     toast.error('Failed to send response');
+  //   }
+  // };
 
   return (
     <div className="max-w-7xl mx-auto p-6">

@@ -10,11 +10,8 @@ import {
   User as UserIcon, 
   CreditCard, 
   ShoppingBag, 
-  Settings,
   LogOut,
   Plus,
-  Calendar,
-  DollarSign,
   Video,
   ShoppingCart,
   Star

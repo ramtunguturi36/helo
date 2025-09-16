@@ -4,7 +4,6 @@ import {
   CreditCard, 
   Bug, 
   User, 
-  Settings, 
   FileText, 
   HelpCircle,
   Send,
@@ -103,7 +102,7 @@ const IssueReportForm: React.FC<IssueReportFormProps> = ({
     setIsSubmitting(true);
 
     try {
-      const response = await issuesAPI.createIssue({
+      await issuesAPI.createIssue({
         title: formData.title.trim(),
         description: formData.description.trim(),
         category: formData.category,

@@ -7,9 +7,7 @@ import {
   Image, 
   FolderPlus, 
   X, 
-  Loader,
-  CheckCircle,
-  AlertCircle
+  Loader
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 
@@ -126,10 +124,10 @@ const FileUpload: React.FC<FileUploadProps> = ({ onUploadComplete, onCancel }) =
 
       const uploadFormData = new FormData();
       uploadFormData.append('title', formData.title);
-      uploadFormData.append('folderPath', formData.folderPath);
-      uploadFormData.append('description', formData.description);
-      uploadFormData.append('tags', formData.tags);
-      uploadFormData.append('price', formData.price.toString());
+      uploadFormData.append('folderPath', formData.folderPath || '');
+      uploadFormData.append('description', formData.description || '');
+      uploadFormData.append('tags', formData.tags || '');
+      uploadFormData.append('price', (formData.price || 0).toString());
 
       if (selectedFiles.video) {
         uploadFormData.append('video', selectedFiles.video);
@@ -149,7 +147,7 @@ const FileUpload: React.FC<FileUploadProps> = ({ onUploadComplete, onCancel }) =
         });
       }, 200);
 
-      const response = await filesAPI.uploadFiles(uploadFormData);
+      await filesAPI.uploadFiles(uploadFormData);
       
       clearInterval(progressInterval);
       setUploadProgress(100);

@@ -5,7 +5,6 @@ import {
   ShoppingCart, 
   Trash2, 
   CreditCard, 
-  DollarSign,
   Clock,
   Package,
   X,
@@ -73,9 +72,9 @@ const CartComponent: React.FC = () => {
       
       try {
         // Create individual Razorpay payment for each order
-        const razorpayKey = import.meta.env.VITE_RAZORPAY_KEY_ID || 'rzp_test_key';
+        const razorpayKey = (import.meta as any).env?.VITE_RAZORPAY_KEY_ID || 'rzp_test_key';
         console.log('Cart - Razorpay Key Debug:');
-        console.log('VITE_RAZORPAY_KEY_ID:', import.meta.env.VITE_RAZORPAY_KEY_ID);
+        console.log('VITE_RAZORPAY_KEY_ID:', (import.meta as any).env?.VITE_RAZORPAY_KEY_ID);
         console.log('Using key:', razorpayKey);
         console.log('Key length:', razorpayKey.length);
         
@@ -158,12 +157,12 @@ const CartComponent: React.FC = () => {
       const response = await paymentAPI.createSubscription('monthly');
       
       // Show Razorpay subscription modal
-      const options = {
-        key: import.meta.env.VITE_RAZORPAY_KEY_ID || 'rzp_test_key',
+        const options = {
+          key: (import.meta as any).env?.VITE_RAZORPAY_KEY_ID || 'rzp_test_key',
         subscription_id: response.subscription.id,
         name: 'Unlimited Access Subscription',
         description: 'Get unlimited access to all video images',
-        handler: async (razorpayResponse: any) => {
+        handler: async () => {
           toast.success('Subscription activated! You now have unlimited access.');
           setShowSubscriptionModal(false);
           clearCart(); // Clear cart since user now has unlimited access
@@ -251,7 +250,7 @@ const CartComponent: React.FC = () => {
                 <div className="flex items-center space-x-4 mt-2 text-xs text-gray-500">
                   <span>Added {item.addedAt.toLocaleDateString()}</span>
                   <span>•</span>
-                  <span>{item.video.metadata.category}</span>
+                  <span>{item.video.metadata.tags?.[0] || 'General'}</span>
                 </div>
               </div>
 

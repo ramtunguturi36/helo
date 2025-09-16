@@ -2,12 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { 
   AlertTriangle, 
   MessageSquare, 
-  Clock, 
-  CheckCircle, 
-  XCircle,
   Eye,
   Plus,
-  Filter,
   Search,
   RefreshCw,
   Bell,

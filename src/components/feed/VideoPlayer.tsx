@@ -5,7 +5,6 @@ import {
   Pause, 
   Volume2, 
   VolumeX, 
-  Maximize2,
   Heart,
   Share2,
   MessageCircle,

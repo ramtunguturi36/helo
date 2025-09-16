@@ -1,22 +1,19 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
 import { adminAPI } from '../../services/api';
-import { Admin, User, Purchase } from '../../types/auth';
+import { User } from '../../types/auth';
 import FileManager from '../files/FileManager';
 import SubscriptionPlanManagement from '../admin/SubscriptionPlanManagement';
 import { 
   Users, 
   BarChart3, 
   ShoppingBag, 
-  Settings,
   LogOut,
   Eye,
   Edit,
   Trash2,
-  DollarSign,
   TrendingUp,
   FolderOpen,
-  Upload,
   Star
 } from 'lucide-react';
 import toast from 'react-hot-toast';
@@ -35,8 +32,8 @@ const AdminDashboard: React.FC = () => {
   const [purchases, setPurchases] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<'overview' | 'users' | 'purchases' | 'files' | 'subscription-plans'>('overview');
-  const [currentPage, setCurrentPage] = useState(1);
-  const [usersPage, setUsersPage] = useState(1);
+  // const [currentPage, setCurrentPage] = useState(1);
+  // const [usersPage, setUsersPage] = useState(1);
 
   useEffect(() => {
     fetchDashboardData();
@@ -46,7 +43,7 @@ const AdminDashboard: React.FC = () => {
     try {
       const [statsData, usersData, purchasesData] = await Promise.all([
         adminAPI.getDashboardStats(),
-        adminAPI.getUsers(usersPage, 10),
+        adminAPI.getUsers(1, 10),
         adminAPI.getPurchases(1, 20)
       ]);
       setStats(statsData);

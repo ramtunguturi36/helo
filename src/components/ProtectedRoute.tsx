@@ -10,7 +10,7 @@ interface ProtectedRouteProps {
 const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ 
   children, 
   requiredRole, 
-  fallback = <div>Access denied</div> 
+  fallback: _fallback = <div>Access denied</div>
 }) => {
   const { user, userType, loading } = useAuth();
 

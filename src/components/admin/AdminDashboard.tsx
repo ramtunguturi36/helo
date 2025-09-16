@@ -15,12 +15,7 @@ import {
   RefreshCw,
   Calendar,
   Filter,
-  Search,
-  MoreVertical,
-  AlertCircle,
-  CheckCircle,
-  Clock,
-  XCircle
+  CheckCircle
 } from 'lucide-react';
 import { adminAPI } from '../../services/api';
 import toast from 'react-hot-toast';

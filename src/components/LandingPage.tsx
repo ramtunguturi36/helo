@@ -2,18 +2,14 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { 
   Play, 
-  Users, 
   Shield, 
   CreditCard, 
   FolderOpen, 
   Smartphone, 
   Zap,
-  Star,
   CheckCircle,
   ArrowRight,
-  Video,
-  Image,
-  ShoppingCart
+  Video
 } from 'lucide-react';
 
 const LandingPage: React.FC = () => {

@@ -5,13 +5,9 @@ import {
   CheckCircle, 
   Star, 
   Crown,
-  Calendar,
-  DollarSign,
   Zap,
   Shield,
   Download,
-  X,
-  AlertCircle,
   Check
 } from 'lucide-react';
 import toast from 'react-hot-toast';
@@ -94,7 +90,7 @@ const SubscriptionManagement: React.FC = () => {
       if (response.subscription?.id) {
         // Initialize Razorpay
         const options = {
-          key: import.meta.env.VITE_RAZORPAY_KEY_ID,
+          key: (import.meta as any).env?.VITE_RAZORPAY_KEY_ID,
           ...(response.subscription.isOneTimePayment ? {
             order_id: response.subscription.id,
             amount: response.subscription.amount,
@@ -134,7 +130,7 @@ const SubscriptionManagement: React.FC = () => {
             name: 'VideoFeed',
             description: response.plan.name,
             image: '/logo.png',
-            handler: async function (subscriptionResponse: any) {
+            handler: async function () {
               try {
                 // Subscription successful
                 toast.success('Subscription activated successfully!');
@@ -179,7 +175,7 @@ const SubscriptionManagement: React.FC = () => {
     }
   };
 
-  const formatPrice = (price: number, currency: string = 'INR') => {
+  const formatPrice = (price: number) => {
     return `₹${price}`;
   };
 
@@ -198,14 +194,14 @@ const SubscriptionManagement: React.FC = () => {
     return <CreditCard className="w-6 h-6" />;
   };
 
-  const getPlanColor = (plan: SubscriptionPlan) => {
-    switch (plan.metadata.color) {
-      case 'purple': return 'border-purple-200 bg-purple-50';
-      case 'blue': return 'border-blue-200 bg-blue-50';
-      case 'green': return 'border-green-200 bg-green-50';
-      default: return 'border-gray-200 bg-gray-50';
-    }
-  };
+  // const getPlanColor = (plan: SubscriptionPlan) => {
+  //   switch (plan.metadata.color) {
+  //     case 'purple': return 'border-purple-200 bg-purple-50';
+  //     case 'blue': return 'border-blue-200 bg-blue-50';
+  //     case 'green': return 'border-green-200 bg-green-50';
+  //     default: return 'border-gray-200 bg-gray-50';
+  //   }
+  // };
 
   if (loading) {
     return (
@@ -259,7 +255,7 @@ const SubscriptionManagement: React.FC = () => {
               <div key={purchase.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
                 <div>
                   <p className="font-medium text-gray-900">
-                    {purchase.videoId?.title || 'Video Image'}
+                    {purchase.videoId || 'Video Image'}
                   </p>
                   <p className="text-sm text-gray-600">
                     Expires in {Math.ceil(purchase.timeRemaining / (1000 * 60))} minutes
@@ -316,7 +312,7 @@ const SubscriptionManagement: React.FC = () => {
                 <h3 className="text-2xl font-bold text-gray-900 mb-2">{plan.name}</h3>
                 <div className="mb-2">
                   <span className="text-4xl font-bold text-gray-900">
-                    {formatPrice(plan.price, plan.currency)}
+                    {formatPrice(plan.price)}
                   </span>
                   <span className="text-gray-600 ml-1">
                     /{getBillingCycleLabel(plan.billingCycle)}

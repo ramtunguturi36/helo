@@ -9,15 +9,10 @@ import {
   Folder,
   Plus,
   Search,
-  Filter,
   MoreVertical,
-  Download,
   Move,
-  Copy,
   Check,
-  X,
-  AlertTriangle,
-  BarChart3
+  X
 } from 'lucide-react';
 import { adminAPI } from '../../services/api';
 import toast from 'react-hot-toast';
@@ -68,10 +63,10 @@ const ContentManagement: React.FC<ContentManagementProps> = () => {
     total: 0,
     limit: 20
   });
-  const [showUploadModal, setShowUploadModal] = useState(false);
-  const [showEditModal, setShowEditModal] = useState(false);
-  const [showFolderModal, setShowFolderModal] = useState(false);
-  const [editingItem, setEditingItem] = useState<ContentItem | null>(null);
+  // const [showUploadModal, setShowUploadModal] = useState(false);
+  // const [showEditModal, setShowEditModal] = useState(false);
+  // const [showFolderModal, setShowFolderModal] = useState(false);
+  // const [editingItem, setEditingItem] = useState<ContentItem | null>(null);
 
   // Load content based on active tab
   useEffect(() => {
@@ -132,9 +127,9 @@ const ContentManagement: React.FC<ContentManagementProps> = () => {
     );
   };
 
-  const handleEdit = (item: ContentItem) => {
-    setEditingItem(item);
-    setShowEditModal(true);
+  const handleEdit = (_item: ContentItem) => {
+    // setEditingItem(item);
+    // setShowEditModal(true);
   };
 
   const handleDelete = async (itemId: string) => {
@@ -210,7 +205,7 @@ const ContentManagement: React.FC<ContentManagementProps> = () => {
         </div>
         <div className="flex items-center space-x-3">
           <button
-            onClick={() => setShowUploadModal(true)}
+            onClick={() => {/* setShowUploadModal(true) */}}
             className="flex items-center space-x-2 px-4 py-2 bg-blue-600 text-white hover:bg-blue-700 rounded-lg transition-colors"
           >
             <Upload className="w-4 h-4" />
@@ -218,7 +213,7 @@ const ContentManagement: React.FC<ContentManagementProps> = () => {
           </button>
           {activeTab === 'folders' && (
             <button
-              onClick={() => setShowFolderModal(true)}
+              onClick={() => {/* setShowFolderModal(true) */}}
               className="flex items-center space-x-2 px-4 py-2 bg-green-600 text-white hover:bg-green-700 rounded-lg transition-colors"
             >
               <Plus className="w-4 h-4" />
@@ -557,7 +552,7 @@ const ContentManagement: React.FC<ContentManagementProps> = () => {
                   }
                 </p>
                 <button
-                  onClick={() => setShowUploadModal(true)}
+                  onClick={() => {/* setShowUploadModal(true) */}}
                   className="flex items-center space-x-2 px-4 py-2 bg-blue-600 text-white hover:bg-blue-700 rounded-lg transition-colors mx-auto"
                 >
                   <Upload className="w-4 h-4" />

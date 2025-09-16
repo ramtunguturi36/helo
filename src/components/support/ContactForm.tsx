@@ -12,8 +12,7 @@ import {
   Lightbulb,
   Briefcase,
   Heart,
-  Clock,
-  CheckCircle
+  Clock
 } from 'lucide-react';
 import { contactAPI } from '../../services/api';
 import toast from 'react-hot-toast';
@@ -110,9 +109,9 @@ const ContactForm: React.FC<ContactFormProps> = ({
         preferredContactMethod: formData.preferredContactMethod
       };
 
-      const response = isAuthenticated 
-        ? await contactAPI.submitAuthenticated(submitData)
-        : await contactAPI.submit(submitData);
+      await (isAuthenticated 
+        ? contactAPI.submitAuthenticated(submitData)
+        : contactAPI.submit(submitData));
 
       toast.success('Message sent successfully! We\'ll get back to you within 24-48 hours.');
       

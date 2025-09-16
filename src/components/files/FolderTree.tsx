@@ -50,7 +50,7 @@ const FolderTree: React.FC<FolderTreeProps> = ({
       setLoading(true);
       const response = await filesAPI.getFolderTree();
       // Ensure all folders have proper children and files arrays
-      const normalizedTree = response.tree.map(folder => normalizeFolder(folder));
+      const normalizedTree = response.tree.map((folder: Folder) => normalizeFolder(folder));
       setTree(normalizedTree);
     } catch (error) {
       toast.error('Failed to load folder tree');
@@ -90,7 +90,7 @@ const FolderTree: React.FC<FolderTreeProps> = ({
   };
 
   const updateTreeWithContents = (tree: Folder[], targetPath: string, updatedFolder: Folder): Folder[] => {
-    return tree.map(folder => {
+    return tree.map((folder: Folder) => {
       if (folder.path === targetPath) {
         return { ...folder, ...updatedFolder };
       }

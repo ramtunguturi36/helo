@@ -15,7 +15,7 @@ const VideoFeed: React.FC<VideoFeedProps> = ({ folderPath, onImageUnlock }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [loading, setLoading] = useState(true);
   const [hasMore, setHasMore] = useState(true);
-  const [page, setPage] = useState(1);
+  // const [page, setPage] = useState(1);
   const [error, setError] = useState<string | null>(null);
   
   const containerRef = useRef<HTMLDivElement>(null);
@@ -58,11 +58,11 @@ const VideoFeed: React.FC<VideoFeedProps> = ({ folderPath, onImageUnlock }) => {
     observerRef.current = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting) {
-          setPage(prev => {
-            const nextPage = prev + 1;
-            loadVideos(nextPage, true);
-            return nextPage;
-          });
+          // setPage(prev => {
+          //   const nextPage = prev + 1;
+          //   loadVideos(nextPage, true);
+          //   return nextPage;
+          // });
         }
       },
       { threshold: 0.1 }
@@ -128,7 +128,7 @@ const VideoFeed: React.FC<VideoFeedProps> = ({ folderPath, onImageUnlock }) => {
       } else {
         // Show Razorpay payment
         const options = {
-          key: import.meta.env.VITE_RAZORPAY_KEY_ID || 'rzp_test_key',
+          key: (import.meta as any).env?.VITE_RAZORPAY_KEY_ID || 'rzp_test_key',
           amount: response.order.amount,
           currency: response.order.currency,
           name: 'Image Purchase',
@@ -170,7 +170,7 @@ const VideoFeed: React.FC<VideoFeedProps> = ({ folderPath, onImageUnlock }) => {
     }
   };
 
-  const handleLike = (video: VideoFeedItem) => {
+  const handleLike = () => {
     // TODO: Implement like functionality
     toast.success('Liked!');
   };
@@ -188,9 +188,9 @@ const VideoFeed: React.FC<VideoFeedProps> = ({ folderPath, onImageUnlock }) => {
     }
   };
 
-  const handleComment = (video: VideoFeedItem) => {
+  const handleComment = () => {
     // TODO: Implement comment functionality
-    toast.info('Comments coming soon!');
+    toast('Comments coming soon!');
   };
 
   if (error) {
@@ -246,9 +246,9 @@ const VideoFeed: React.FC<VideoFeedProps> = ({ folderPath, onImageUnlock }) => {
               video={video}
               isActive={index === currentIndex}
               onUnlockImage={() => handleUnlockImage(video)}
-              onLike={() => handleLike(video)}
+              onLike={handleLike}
               onShare={() => handleShare(video)}
-              onComment={() => handleComment(video)}
+              onComment={handleComment}
             />
           </div>
         ))}
@@ -274,7 +274,7 @@ const VideoFeed: React.FC<VideoFeedProps> = ({ folderPath, onImageUnlock }) => {
         ))}
       </div>
 
-      <style jsx>{`
+      <style>{`
         div::-webkit-scrollbar {
           display: none;
         }

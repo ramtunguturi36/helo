@@ -4,15 +4,11 @@ import {
   Plus, 
   Edit, 
   Trash2, 
-  Eye, 
   Settings,
   DollarSign,
-  Calendar,
-  Users,
   Star,
   CheckCircle,
-  XCircle,
-  AlertCircle
+  XCircle
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 
@@ -145,7 +141,7 @@ const SubscriptionPlanManagement: React.FC = () => {
     }
   };
 
-  const formatPrice = (price: number, currency: string = 'INR') => {
+  const formatPrice = (price: number) => {
     return `₹${price}`;
   };
 
@@ -300,7 +296,7 @@ const SubscriptionPlanManagement: React.FC = () => {
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className="text-sm font-medium text-gray-900">
-                      {formatPrice(plan.price, plan.currency)}
+                      {formatPrice(plan.price)}
                     </div>
                     <div className="text-sm text-gray-500">
                       {plan.billingCycle === 'yearly' && (
